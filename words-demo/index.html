@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 design words, one page</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --bg: #0b0b0d; --ink: #f1efe9; --muted: #96959c; --line: #25252b;
+  --a: #ff6b3d; --b: #7c5cff; --c: #2fd6a3; --card: #141418;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h2 { font-size: clamp(28px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 10px; }
+p { margin: 0; }
+section { position: relative; padding: 110px 6vw; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+.label { display: inline-flex; gap: 10px; align-items: center; font: 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 18px; }
+.label b { color: var(--bg); background: var(--ink); border-radius: 999px; padding: 4px 10px; font-weight: 600; letter-spacing: 0.06em; }
+.lede { color: var(--muted); max-width: 56ch; }
+
+/* 8. GRAIN TEXTURE: one fixed SVG noise layer over the whole page */
+.grain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; opacity: 0.16; mix-blend-mode: overlay; }
+
+/* 1. PARALLAX SCROLL: layers move at different speeds */
+.hero { height: 100vh; min-height: 620px; padding: 0; overflow: hidden; display: grid; place-items: center; text-align: center; }
+.layer { position: absolute; will-change: transform; border-radius: 50%; }
+.l1 { width: 46vw; height: 46vw; left: -8vw; top: 8vh; background: radial-gradient(circle at 35% 35%, #ff8a5c, var(--a) 45%, #7a1f06 100%); }
+.l2 { width: 22vw; height: 22vw; right: 9vw; top: 14vh; background: radial-gradient(circle at 35% 35%, #a995ff, var(--b) 50%, #24146b 100%); }
+.l3 { width: 12vw; height: 12vw; right: 26vw; bottom: 10vh; background: radial-gradient(circle at 35% 35%, #7df0cb, var(--c) 50%, #06543d 100%); }
+.hero-text { position: relative; z-index: 2; padding: 0 6vw; }
+.hero h1 { font-size: clamp(44px, 9vw, 128px); line-height: 0.92; letter-spacing: -0.05em; margin: 0 0 20px; }
+.hero .lede { margin: 0 auto; color: var(--ink); opacity: 0.85; }
+.scroll-hint { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); font: 12px var(--mono); color: var(--ink); opacity: 0.7; letter-spacing: 0.14em; z-index: 2; }
+
+/* 5. TEXT SCRAMBLE */
+.scramble { font-family: var(--mono); letter-spacing: -0.04em; }
+
+/* 6. MARQUEE: two copies of the same track, slid by 50% */
+.marquee { padding: 22px 0; border-block: 1px solid var(--line); overflow: hidden; background: var(--ink); color: var(--bg); }
+.track { display: flex; width: max-content; animation: slide 22s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+.track span { font-size: clamp(22px, 3vw, 38px); font-weight: 700; letter-spacing: -0.02em; padding: 0 28px; white-space: nowrap; }
+.track span::after { content: "\2733"; margin-left: 56px; color: var(--a); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* 2. BENTO GRID: one grid, tiles span different cells */
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 150px; gap: 14px; margin-top: 38px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; transition: transform 0.25s, border-color 0.25s; }
+.tile:hover { transform: translateY(-4px); border-color: #45454f; }
+.tile small { font: 12px var(--mono); color: var(--muted); }
+.tile strong { font-size: 20px; letter-spacing: -0.02em; }
+.t1 { grid-column: span 2; grid-row: span 2; background: var(--a); color: #1c0a03; border: 0; }
+.t1 strong { font-size: 54px; line-height: 1; }
+.t1 small { color: #5a1d08; }
+.t2 { grid-column: span 2; }
+.t3 { grid-row: span 2; background: var(--b); border: 0; }
+.t3 small { color: #ded6ff; }
+.t5 { grid-column: span 2; background: var(--c); color: #04241a; border: 0; }
+.t5 small { color: #0b4a37; }
+
+/* 3. GLASSMORPHISM: translucent fill + backdrop blur + thin light border */
+.glass-stage { position: relative; margin-top: 38px; height: 380px; border-radius: 28px; overflow: hidden; background: #101014; border: 1px solid var(--line); display: grid; place-items: center; }
+.blob { position: absolute; border-radius: 50%; filter: blur(6px); animation: drift 9s ease-in-out infinite alternate; }
+.b1 { width: 260px; height: 260px; background: var(--a); left: 14%; top: 8%; }
+.b2 { width: 220px; height: 220px; background: var(--b); right: 16%; bottom: 4%; animation-delay: -3s; }
+.b3 { width: 130px; height: 130px; background: var(--c); left: 46%; top: 50%; animation-delay: -6s; }
+@keyframes drift { to { transform: translate(40px, -26px) scale(1.08); } }
+.glass { position: relative; width: min(440px, 84%); padding: 28px; border-radius: 24px; background: rgba(255, 255, 255, 0.09); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.glass h3 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; }
+.glass p { color: rgba(255, 255, 255, 0.78); font-size: 14.5px; }
+.glass .row { display: flex; gap: 8px; margin-top: 18px; }
+.chip { font: 12px var(--mono); padding: 6px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2); }
+
+/* 4. MAGNETIC BUTTON: button is pulled toward the cursor inside a hit area */
+.magnet-zone { margin-top: 38px; height: 300px; border: 1px dashed #34343c; border-radius: 28px; display: grid; place-items: center; }
+.magnet { font: 600 18px var(--sans); color: var(--bg); background: var(--ink); border: 0; border-radius: 999px; padding: 22px 40px; cursor: pointer; transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1.2); will-change: transform; }
+.magnet span { display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1.2); pointer-events: none; }
+.magnet.live, .magnet.live span { transition-duration: 0.08s; }
+
+/* 7. STICKY SCROLL: left column sticks while the right column scrolls past */
+.sticky-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 38px; align-items: start; }
+.pin { position: sticky; top: 16vh; height: 68vh; border-radius: 28px; background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; transition: background 0.5s; }
+.pin-num { font: 700 clamp(120px, 20vw, 240px)/1 var(--mono); letter-spacing: -0.08em; transition: transform 0.5s, opacity 0.3s; }
+.pin-cap { position: absolute; bottom: 22px; left: 24px; font: 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+.steps article { min-height: 68vh; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid var(--line); opacity: 0.35; transition: opacity 0.4s; }
+.steps article.on { opacity: 1; }
+.steps h3 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 8px; }
+.steps p { color: var(--muted); max-width: 40ch; }
+
+footer { padding: 60px 6vw 80px; color: var(--muted); font-size: 14px; text-align: center; border-top: 1px solid var(--line); }
+
+@media (max-width: 760px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .sticky-grid { grid-template-columns: 1fr; gap: 24px; }
+  .pin { height: 34vh; top: 8vh; z-index: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track, .blob { animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<svg class="grain" aria-hidden="true" id="grain">
+  <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <rect width="100%" height="100%" filter="url(#noise)"/>
+</svg>
+
+<section class="hero" id="parallax">
+  <div class="layer l1" data-speed="0.18"></div>
+  <div class="layer l2" data-speed="0.45"></div>
+  <div class="layer l3" data-speed="0.8"></div>
+  <div class="hero-text" data-speed="-0.12" id="heroText">
+    <div class="label"><b>01</b> parallax scroll + <b>05</b> text scramble</div>
+    <h1><span class="scramble" id="scramble" data-text="SAY THE WORD.">SAY THE WORD.</span></h1>
+    <p class="lede">Eight design words worth knowing when you ask an AI to build a site. Scroll and watch the circles move at different speeds. That is parallax.</p>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<div class="marquee" id="marquee" aria-label="Marquee demo">
+  <div class="track">
+    <span>parallax scroll</span><span>bento grid</span><span>glassmorphism</span><span>magnetic button</span><span>text scramble</span><span>marquee</span><span>sticky scroll</span><span>grain texture</span>
+    <span aria-hidden="true">parallax scroll</span><span aria-hidden="true">bento grid</span><span aria-hidden="true">glassmorphism</span><span aria-hidden="true">magnetic button</span><span aria-hidden="true">text scramble</span><span aria-hidden="true">marquee</span><span aria-hidden="true">sticky scroll</span><span aria-hidden="true">grain texture</span>
+  </div>
+</div>
+
+<section id="bento">
+  <div class="wrap">
+    <div class="label"><b>02</b> bento grid</div>
+    <h2>Tiles of different sizes, one tidy box.</h2>
+    <p class="lede">Named after the lunch box. Every tile holds one idea and the big tile is the thing you want seen first.</p>
+    <div class="bento">
+      <div class="tile t1"><strong>1.2k</strong><small>students in month one</small></div>
+      <div class="tile t2"><strong>Ships in a weekend</strong><small>the wide tile</small></div>
+      <div class="tile t3"><strong>Tall tile</strong><small>spans two rows</small></div>
+      <div class="tile t4"><strong>Small</strong><small>one cell</small></div>
+      <div class="tile t5"><strong>24 hours, 250 hackers</strong><small>another wide one</small></div>
+      <div class="tile t6"><strong>Free</strong><small>one cell</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="glass">
+  <div class="wrap">
+    <div class="label"><b>03</b> glassmorphism</div>
+    <h2>A card that looks like frosted glass.</h2>
+    <p class="lede">See-through fill, blur behind it, a thin light edge. It only works when there is something colourful behind the card.</p>
+    <div class="glass-stage">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+      <div class="glass" id="glassCard">
+        <h3>Frosted card</h3>
+        <p>The shapes behind me are blurred by <code>backdrop-filter</code>, not by an image.</p>
+        <div class="row"><span class="chip">blur 22px</span><span class="chip">9% white</span><span class="chip">1px edge</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="magnet">
+  <div class="wrap">
+    <div class="label"><b>04</b> magnetic button</div>
+    <h2>A button that leans toward your cursor.</h2>
+    <p class="lede">Move your mouse anywhere inside the dashed box. Leave and it springs back.</p>
+    <div class="magnet-zone" id="magnetZone">
+      <button class="magnet" id="magnetBtn" type="button"><span>Pull me</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="sticky">
+  <div class="wrap">
+    <div class="label"><b>07</b> sticky scroll</div>
+    <h2>One side stays put while the other scrolls.</h2>
+    <p class="lede">The number is pinned. The text scrolls past it and tells it when to change.</p>
+    <div class="sticky-grid">
+      <div class="pin" id="pin"><div class="pin-num" id="pinNum">1</div><div class="pin-cap" id="pinCap">pinned panel</div></div>
+      <div class="steps" id="steps">
+        <article data-n="1" data-bg="#141418"><h3>It starts normal</h3><p>The panel scrolls into view like any other block.</p></article>
+        <article data-n="2" data-bg="#ff6b3d"><h3>Then it sticks</h3><p>It stops near the top of the screen and waits while this column keeps moving.</p></article>
+        <article data-n="3" data-bg="#7c5cff"><h3>It reacts</h3><p>Each block of text that reaches the middle of the screen swaps what the pinned panel shows.</p></article>
+        <article data-n="4" data-bg="#2fd6a3"><h3>Then it lets go</h3><p>When the column ends, the panel scrolls away with it.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="grainInfo">
+  <div class="wrap">
+    <div class="label"><b>06</b> marquee + <b>08</b> grain texture</div>
+    <h2>The last two were on screen the whole time.</h2>
+    <p class="lede">The moving strip of words near the top is a marquee. The fine speckle over every colour on this page is grain. Press the button to see the page without it.</p>
+    <p style="margin-top:22px"><button class="magnet" id="grainToggle" type="button" style="font-size:15px;padding:14px 24px"><span>Turn grain off</span></button></p>
+  </div>
+</section>
+
+<footer>All eight effects on this page are plain HTML, CSS and JavaScript in one file. No libraries, nothing loaded from the internet. View source to see how each one works.</footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. PARALLAX: move each layer by scrollY * its speed */
+  var layers = Array.prototype.slice.call(document.querySelectorAll('[data-speed]'));
+  var ticking = false;
+  function parallax() {
+    var y = window.scrollY;
+    layers.forEach(function (el) {
+      el.style.transform = 'translate3d(0,' + (y * parseFloat(el.dataset.speed)).toFixed(1) + 'px,0)';
+    });
+    ticking = false;
+  }
+  if (!reduce) {
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
+    }, { passive: true });
+  }
+
+  /* 5. TEXT SCRAMBLE: random characters that settle into the real text, left to right */
+  var CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&/<>*+';
+  function scramble(el) {
+    var target = el.dataset.text, frame = 0, total = 46;
+    if (el._timer) cancelAnimationFrame(el._timer);
+    (function step() {
+      var out = '';
+      for (var i = 0; i < target.length; i++) {
+        var settleAt = (i / target.length) * (total * 0.7) + total * 0.2;
+        if (target[i] === ' ' || frame >= settleAt) out += target[i];
+        else out += CHARS[Math.floor(Math.random() * CHARS.length)];
+      }
+      el.textContent = out;
+      frame++;
+      if (frame <= total) el._timer = requestAnimationFrame(step);
+      else el.textContent = target;
+    })();
+  }
+  var scr = document.getElementById('scramble');
+  if (!reduce) scramble(scr);
+  scr.addEventListener('mouseenter', function () { if (!reduce) scramble(scr); });
+  window.__scramble = function () { scramble(scr); };
+
+  /* 4. MAGNETIC BUTTON: offset the button by a fraction of the cursor distance from its centre */
+  var zone = document.getElementById('magnetZone'), btn = document.getElementById('magnetBtn');
+  var label = btn.querySelector('span');
+  zone.addEventListener('mousemove', function (e) {
+    var r = zone.getBoundingClientRect();
+    var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    btn.classList.add('live');
+    btn.style.transform = 'translate(' + (dx * 0.35).toFixed(1) + 'px,' + (dy * 0.35).toFixed(1) + 'px)';
+    label.style.transform = 'translate(' + (dx * 0.12).toFixed(1) + 'px,' + (dy * 0.12).toFixed(1) + 'px)';
+  });
+  zone.addEventListener('mouseleave', function () {
+    btn.classList.remove('live');
+    btn.style.transform = '';
+    label.style.transform = '';
+  });
+
+  /* 7. STICKY SCROLL: CSS does the pinning, an observer swaps the content */
+  var pin = document.getElementById('pin'), num = document.getElementById('pinNum'), cap = document.getElementById('pinCap');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('#steps article'));
+  function activate(a) {
+    steps.forEach(function (s) { s.classList.toggle('on', s === a); });
+    num.textContent = a.dataset.n;
+    pin.style.background = a.dataset.bg;
+    var dark = a.dataset.n === '1';
+    num.style.color = dark ? '' : '#0b0b0d';
+    cap.style.color = dark ? '' : '#0b0b0d';
+    cap.textContent = 'step ' + a.dataset.n + ' of ' + steps.length;
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) activate(en.target); });
+    }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+    steps.forEach(function (s) { io.observe(s); });
+  }
+  activate(steps[0]);
+
+  /* 8. GRAIN toggle */
+  var grain = document.getElementById('grain'), gt = document.getElementById('grainToggle');
+  gt.addEventListener('click', function () {
+    var off = grain.style.display === 'none';
+    grain.style.display = off ? '' : 'none';
+    gt.querySelector('span').textContent = off ? 'Turn grain off' : 'Turn grain on';
+  });
+})();
+</script>
+</body>
+</html>
